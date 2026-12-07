@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星尘跃迁 · HTML5 互动 Demo | panmingxi.cn</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0b0d11;
+      color: #f3f4f6;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .back-link {
+      color: #9ca3af;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .back-link:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .hud {
+      display: flex;
+      gap: 16px;
+      color: #d1d5db;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 60% 35%, #162033, #090c12 75%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(9, 12, 18, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .overlay.is-hidden { display: none; }
+    .overlay h1 { margin: 0; font-size: 24px; }
+    .overlay p { margin: 0; font-size: 14px; color: #9ca3af; max-width: 420px; }
+    .start-btn {
+      margin-top: 6px;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #0b0d11;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .start-btn:hover { background: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="../../index.html">← 返回作品集</a>
+    <div class="hud">
+      <span>得分：<strong id="score">0</strong></span>
+      <span>最高：<strong id="best">0</strong></span>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="game" width="720" height="450"></canvas>
+    <div class="overlay" id="overlay">
+      <h1 id="overlay-title">星尘跃迁 · Stardust Drift</h1>
+      <p id="overlay-desc">移动鼠标、触摸或使用方向键 / WASD 控制飞行器，收集青色星尘，躲避红色陨石碎片。</p>
+      <button type="button" class="start-btn" id="start-btn">开始试玩</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+      const overlay = document.getElementById("overlay");
+      const overlayTitle = document.getElementById("overlay-title");
+      const overlayDesc = document.getElementById("overlay-desc");
+      const startBtn = document.getElementById("start-btn");
+      const scoreEl = document.getElementById("score");
+      const bestEl = document.getElementById("best");
+
+      const W = 720;
+      const H = 450;
+      let best = 0;
+      try {
+        best = Number(localStorage.getItem("stardust_best") || 0);
+      } catch (_) {}
+      bestEl.textContent = best;
+
+      let running = false;
+      let score = 0;
+      let frame = 0;
+      const keys = {};
+      const player = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, r: 10 };
+      let orbs = [];
+      let hazards = [];
+      let particles = [];
+
+      function spawnOrb() {
+        orbs.push({
+          x: 36 + Math.random() * (W - 72),
+          y: 36 + Math.random() * (H - 72),
+          r: 7,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+
+      function spawnHazard() {
+        const edge = Math.floor(Math.random() * 4);
+        let x, y, vx, vy;
+        const speed = 1.6 + Math.min(2.6, score * 0.04) + Math.random() * 1.1;
+        if (edge === 0) { x = Math.random() * W; y = -16; }
+        else if (edge === 1) { x = W + 16; y = Math.random() * H; }
+        else if (edge === 2) { x = Math.random() * W; y = H + 16; }
+        else { x = -16; y = Math.random() * H; }
+
+        const angle = Math.atan2(player.y - y, player.x - x) + (Math.random() - 0.5) * 0.5;
+        vx = Math.cos(angle) * speed;
+        vy = Math.sin(angle) * speed;
+        hazards.push({ x, y, vx, vy, r: 8 + Math.random() * 6 });
+      }
+
+      function emitBurst(x, y, color) {
+        for (let i = 0; i < 12; i++) {
+          const a = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+          const s = 1 + Math.random() * 2.5;
+          particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 26, color });
+        }
+      }
+
+      function resetGame() {
+        score = 0;
+        frame = 0;
+        scoreEl.textContent = "0";
+        player.x = W / 2;
+        player.y = H / 2;
+        player.tx = W / 2;
+        player.ty = H / 2;
+        orbs = [];
+        hazards = [];
+        particles = [];
+        spawnOrb();
+        spawnOrb();
+        running = true;
+        overlay.classList.add("is-hidden");
+      }
+
+      function gameOver() {
+        running = false;
+        emitBurst(player.x, player.y, "#f87171");
+        if (score > best) {
+          best = score;
+          bestEl.textContent = best;
+          try { localStorage.setItem("stardust_best", String(best)); } catch (_) {}
+        }
+        overlayTitle.textContent = "本局结束 · 得分 " + score;
+        overlayDesc.textContent = "当前最高纪录：" + best + " 分。点击下方按钮再来一局！";
+        startBtn.textContent = "重新开始";
+        overlay.classList.remove("is-hidden");
+      }
+
+      function update() {
+        if (!running) return;
+        frame++;
+
+        const kbSpeed = 4.6;
+        if (keys.ArrowLeft || keys.KeyA) player.tx -= kbSpeed;
+        if (keys.ArrowRight || keys.KeyD) player.tx += kbSpeed;
+        if (keys.ArrowUp || keys.KeyW) player.ty -= kbSpeed;
+        if (keys.ArrowDown || keys.KeyS) player.ty += kbSpeed;
+
+        player.tx = Math.max(14, Math.min(W - 14, player.tx));
+        player.ty = Math.max(14, Math.min(H - 14, player.ty));
+        player.x += (player.tx - player.x) * 0.22;
+        player.y += (player.ty - player.y) * 0.22;
+
+        if (frame % 48 === 0 && hazards.length < 18) {
+          spawnHazard();
+        }
+
+        for (let i = orbs.length - 1; i >= 0; i--) {
+          const o = orbs[i];
+          o.pulse += 0.08;
+          const dx = player.x - o.x;
+          const dy = player.y - o.y;
+          if (dx * dx + dy * dy < (player.r + o.r + 3) ** 2) {
+            score += 10;
+            scoreEl.textContent = score;
+            emitBurst(o.x, o.y, "#6ee7b7");
+            orbs.splice(i, 1);
+            spawnOrb();
+          }
+        }
+
+        for (let i = hazards.length - 1; i >= 0; i--) {
+          const h = hazards[i];
+          h.x += h.vx;
+          h.y += h.vy;
+          const dx = player.x - h.x;
+          const dy = player.y - h.y;
+          if (dx * dx + dy * dy < (player.r + h.r - 2) ** 2) {
+            gameOver();
+            return;
+          }
+          if (h.x < -40 || h.x > W + 40 || h.y < -40 || h.y > H + 40) {
+            hazards.splice(i, 1);
+          }
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life--;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        // 微妙背景网格
+        ctx.strokeStyle = "rgba(255,255,255,0.04)";
+        ctx.lineWidth = 1;
+        for (let x = 40; x < W; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 40; y < H; y += 40) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // 星尘
+        orbs.forEach(function (o) {
+          const glow = 3 + Math.sin(o.pulse) * 2;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r + glow, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(110, 231, 183, 0.22)";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#6ee7b7";
+          ctx.fill();
+        });
+
+        // 陨石碎片
+        hazards.forEach(function (h) {
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(248, 113, 113, 0.85)";
+          ctx.fill();
+        });
+
+        // 粒子
+        particles.forEach(function (p) {
+          ctx.globalAlpha = Math.max(0, p.life / 26);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+        });
+        ctx.globalAlpha = 1;
+
+        // 玩家菱形飞行器
+        ctx.save();
+        ctx.translate(player.x, player.y);
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(10, 0);
+        ctx.lineTo(0, 12);
+        ctx.lineTo(-10, 0);
+        ctx.closePath();
+        ctx.fillStyle = "#60a5fa";
+        ctx.fill();
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      function setTargetFromPointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        player.tx = ((clientX - rect.left) / rect.width) * W;
+        player.ty = ((clientY - rect.top) / rect.height) * H;
+      }
+
+      canvas.addEventListener("mousemove", function (e) {
+        if (running) setTargetFromPointer(e.clientX, e.clientY);
+      });
+      canvas.addEventListener("touchmove", function (e) {
+        if (running && e.touches[0]) {
+          e.preventDefault();
+          setTargetFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener("keydown", function (e) { keys[e.code] = true; });
+      window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+      startBtn.addEventListener("click", resetGame);
+
+      draw();
+      loop();
+    })();
+  </script>
+</body>
+</html>

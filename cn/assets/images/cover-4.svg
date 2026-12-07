@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="项目4封面占位图">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13111c"/>
+      <stop offset="50%" stop-color="#1e1b2e"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="s4" cx="70%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#13111c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g4)"/>
+  <rect width="1200" height="750" fill="url(#s4)"/>
+  <path d="M620 490 C700 320, 820 320, 900 490" fill="none" stroke="#d8b4fe" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M680 490 C760 260, 900 260, 980 490" fill="none" stroke="#a5b4fc" stroke-opacity="0.32" stroke-width="2"/>
+  <circle cx="800" cy="280" r="46" fill="#e9d5ff" fill-opacity="0.12" stroke="#d8b4fe" stroke-opacity="0.45"/>
+  <text x="160" y="230" fill="#f5f3ff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="600">光影叙事与交互实验</text>
+  <text x="160" y="278" fill="#c4b5fd" font-family="Inter, PingFang SC, sans-serif" font-size="20" letter-spacing="2">PROJECT 04 · MOTION &amp; STORYTELLING</text>
+</svg>
