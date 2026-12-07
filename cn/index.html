@@ -3,50 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 【修改此处】替换网站标题与浏览器描述文案（SEO） -->
-  <title>潘鸣曦 | 个人简历与作品集 · panmingxi.cn</title>
-  <meta name="description" content="潘鸣曦（Pan Mingxi）的个人数字工作室与作品集，展示视觉美术、HTML5 互动实验与综合项目实践。">
+  <title>潘鸣曦 | 交互设计师 · 创意前端与视觉创作者 · panmingxi.cn</title>
+  <meta name="description" content="潘鸣曦（Pan Mingxi）的个人数字工作室与作品集，聚焦交互设计、创意前端动效与数字视觉表达。">
+  <meta name="keywords" content="潘鸣曦, Pan Mingxi, 交互设计, 创意前端, 视觉设计, 个人作品集, panmingxi.cn">
+  <meta name="author" content="潘鸣曦">
+  <meta name="theme-color" content="#0b0d11" id="meta-theme-color">
+
+  <link rel="canonical" href="https://panmingxi.cn/">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <!-- Open Graph / 社交分享预览 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="潘鸣曦 · panmingxi.cn">
+  <meta property="og:title" content="潘鸣曦 | 交互设计师 · 创意前端与视觉创作者">
+  <meta property="og:description" content="聚焦极简版式秩序、数字美术表达与轻量化 Web 互动体验的个人作品集。">
+  <meta property="og:url" content="https://panmingxi.cn/">
+  <meta property="og:image" content="https://panmingxi.cn/assets/images/cover-1.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="潘鸣曦 | 交互设计师 · 创意前端与视觉创作者">
+  <meta name="twitter:description" content="聚焦极简版式秩序、数字美术表达与轻量化 Web 互动体验的个人作品集。">
+
+  <!-- 首屏防闪烁：优先读取本地存储，其次跟随系统深浅色偏好 -->
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("panmingxi_theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (_) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f2" : "#0a0c10");
+    })();
+  </script>
+
   <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/data.js" defer></script>
   <script src="./js/main.js" defer></script>
 </head>
 <body>
-  <!-- ========================================================================
-       顶部导航栏
-       ======================================================================== -->
-  <header class="site-header">
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+  <!-- 顶部毛玻璃导航栏 -->
+  <header class="site-header" id="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="返回顶部">
+      <a class="brand" href="#about" aria-label="返回顶部">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>潘鸣曦</span>
-        <span class="brand-domain">| panmingxi.cn</span>
+        <span class="brand-name" id="brand-name">潘鸣曦</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-domain" id="brand-domain">panmingxi.cn</span>
       </a>
 
       <div class="nav-actions">
         <nav class="nav-links" id="nav-links" aria-label="主导航">
-          <a class="nav-link" href="#about">关于我</a>
-          <a class="nav-link" href="#works">精选作品</a>
-          <a class="nav-link" href="#resume">履历技能</a>
-          <a class="nav-link" href="#contact">联系方式</a>
+          <a class="nav-link is-active" href="#about" data-nav-section="about">关于</a>
+          <a class="nav-link" href="#works" data-nav-section="works">作品</a>
+          <a class="nav-link" href="#resume" data-nav-section="resume">履历</a>
+          <a class="nav-link" href="#contact" data-nav-section="contact">联系</a>
         </nav>
 
-        <!-- 深色 / 浅色模式一键切换按钮 -->
         <button
           type="button"
           class="icon-btn"
           id="theme-toggle"
-          aria-label="切换到浅色模式"
-          title="切换到浅色模式"
+          aria-label="切换主题模式"
+          title="切换主题模式"
         >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- 移动端折叠菜单按钮 -->
         <button
           type="button"
           class="icon-btn mobile-menu-btn"
@@ -55,52 +95,55 @@
           aria-expanded="false"
           aria-controls="nav-links"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content">
     <!-- ======================================================================
-         首屏简介区（Hero / 关于我）
+         Hero 首屏简介区（含轻量化互动微光画布）
          ====================================================================== -->
     <section class="hero" id="about">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
       <div class="container hero-grid">
-        <div>
-          <!-- 【修改此处】替换为你的当前状态标签（例如：求职中 / 独立创作中 / 开放合作） -->
-          <div class="hero-badge">
+        <div class="hero-intro">
+          <div class="hero-badge" id="hero-badge-wrap">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Portfolio · 2026 · 欢迎交流与项目合作</span>
+            <span id="hero-badge-text">2026 · 开放交互设计与创意前端合作</span>
           </div>
 
           <h1 class="hero-title">
-            潘鸣曦
-            <span class="hero-title-en">Pan Mingxi</span>
+            <span id="hero-name">潘鸣曦</span>
+            <span class="hero-title-en" id="hero-name-en">Pan Mingxi</span>
           </h1>
 
-          <!-- 【修改此处】替换为你的真实职业定位（一句话核心头衔） -->
-          <p class="hero-role">交互设计师 / 创意前端与视觉创作者</p>
+          <p class="hero-role" id="hero-role">交互设计师 / 创意前端与视觉创作者</p>
 
-          <!-- 【修改此处】替换为你的真实个人简介（建议 2~3 句话，突出创作方向与能力特点） -->
-          <p class="hero-bio">
-            专注于极简视觉排版、数字美术表达与轻量化 Web 互动体验。热衷于用原生前端技术与细腻的界面节奏，将创意灵感转化为可直接游玩与交互的网页作品。
+          <p class="hero-bio" id="hero-bio">
+            专注于克制的版式秩序、数字美术表达与轻量化 Web 互动体验。习惯在设计草图与原生代码之间直接往返，将视觉概念落为可真实触摸与游玩的网页作品。
           </p>
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#works">
-              <span>浏览作品集</span>
+              <span>浏览精选作品</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7"></path>
               </svg>
             </a>
 
-            <!-- 【修改此处】请将你的 PDF 简历命名为 resume.pdf 放入 assets/resume/ 文件夹；若使用其他文件名请同步修改 href -->
-            <a class="btn btn-secondary" href="./assets/resume/resume.pdf" download="潘鸣曦-个人简历.pdf">
+            <a class="btn btn-secondary" id="resume-download-btn" href="./assets/resume/resume.pdf" download="潘鸣曦-个人简历.pdf">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -113,294 +156,76 @@
 
         <aside class="hero-profile-card" aria-label="个人名片">
           <div class="avatar-frame">
-            <!-- 【修改此处】放入你的头像图片到 assets/images/ 后，将 src 替换为 ./assets/images/你的头像.jpg -->
             <img
+              id="profile-avatar"
               src="./assets/images/avatar.svg"
-              alt="潘鸣曦的个人头像"
-              data-fallback-label="AVATAR · 头像占位图"
+              alt="潘鸣曦个人形象图"
+              width="600"
+              height="600"
+              data-fallback-label="PMX · DIGITAL STUDIO"
             >
           </div>
-          <div class="profile-meta">
-            <div>
-              <span class="meta-label">所在城市</span>
-              <!-- 【修改此处】替换为你的所在城市 -->
-              <span class="meta-value">中国 · 上海</span>
+          <dl class="profile-meta">
+            <div class="profile-meta-item">
+              <dt class="meta-label">常驻城市</dt>
+              <dd class="meta-value" id="profile-city">中国 · 上海</dd>
             </div>
-            <div>
-              <span class="meta-label">核心方向</span>
-              <!-- 【修改此处】替换为你的核心方向 -->
-              <span class="meta-value">视觉美术 · Web 互动</span>
+            <div class="profile-meta-item">
+              <dt class="meta-label">核心方向</dt>
+              <dd class="meta-value" id="profile-focus">交互体验 · 创意前端 · 视觉美术</dd>
             </div>
-          </div>
+          </dl>
+          <div class="profile-stats" id="profile-stats"></div>
         </aside>
       </div>
     </section>
 
     <!-- ======================================================================
-         精选作品集展示区（核心板块）
+         精选作品集（由 js/data.js 驱动渲染）
          ====================================================================== -->
-    <section class="section" id="works">
+    <section class="section" id="works" aria-labelledby="works-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">Selected Works</span>
-            <h2 class="section-title">精选作品集</h2>
-            <p class="section-subtitle">点击封面或「查看大图 / 详情」可打开高清预览与创作说明。</p>
+            <span class="section-eyebrow">01 / Selected Works</span>
+            <h2 class="section-title" id="works-heading">精选作品集</h2>
+            <p class="section-subtitle">精选视觉系统、HTML5 互动实验与前端工程案例，点击卡片即可阅读完整 Case Study。</p>
           </div>
 
-          <!-- 顶部分类筛选标签 -->
-          <div class="filter-tabs" role="group" aria-label="作品分类筛选">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部</button>
-            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">视觉与美术</button>
-            <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">HTML小游戏/互动</button>
-            <button type="button" class="filter-btn" data-filter="project" aria-pressed="false">综合项目</button>
-          </div>
+          <div class="filter-tabs" id="filter-tabs" role="group" aria-label="作品分类筛选"></div>
         </div>
 
-        <div class="works-grid" id="works-grid">
-          <!-- ==================== 【示例项目 1】 ==================== -->
-          <!-- 【修改此处】data-category 可选值：visual（视觉与美术）、game（HTML小游戏/互动）、project（综合项目） -->
-          <article class="work-card" data-category="visual">
-            <button type="button" class="work-cover-btn" aria-label="查看《项目一》大图与详情">
-              <!-- 【修改此处】替换为你的项目1封面图路径，如 ./assets/images/project-1.jpg -->
-              <img
-                src="./assets/images/cover-1.svg"
-                alt="项目一封面：数字视觉与界面概念设计"
-                data-fallback-label="PROJECT 01 · 视觉与美术"
-              >
-              <span class="work-cover-hint">点击查看大图</span>
-            </button>
-            <div class="work-body">
-              <div class="work-meta-row">
-                <span class="work-category-label">视觉与美术</span>
-                <!-- 【修改此处】替换为你的项目1年份 -->
-                <span class="work-year">2026</span>
-              </div>
-              <!-- 【修改此处】替换为你的项目1标题 -->
-              <h3 class="work-title">墨韵视界 · 数字界面与视觉概念</h3>
-              <!-- 【修改此处】替换为你的项目1简短介绍（展示在卡片上） -->
-              <p class="work-desc">围绕低饱和东方意境与现代网格排版展开的系列视觉稿，探索留白比例、文字节奏与暗色界面层次。</p>
-              <!-- 【修改此处】替换为你的项目1详细创作说明（仅在点击放大后的灯箱弹窗中显示） -->
-              <p class="work-detail-text" hidden>
-                本项目是一套面向数字展示场景的视觉语言实验。前期通过情绪板与版式栅格规范确立了深灰基底与冷暖双色调点缀，中后期完成多终端适配规范与关键界面高清概念图，重点解决长文本阅读舒适度与视觉焦点引导问题。
-              </p>
-              <!-- 【修改此处】替换为你的项目1技术或创作标签 -->
-              <ul class="tag-list">
-                <li class="tag">视觉设计</li>
-                <li class="tag">版式系统</li>
-                <li class="tag">Figma / PS</li>
-              </ul>
-              <div class="work-actions">
-                <button type="button" class="btn btn-secondary btn-sm work-detail-btn">查看大图 / 详情</button>
-                <!-- 【修改此处】替换为你的项目1演示或详情外链地址；若暂无演示链接可保留 # -->
-                <a class="btn btn-primary btn-sm work-demo-link" href="#">在线试玩 / 演示</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==================== 【示例项目 2】 ==================== -->
-          <article class="work-card" data-category="game">
-            <button type="button" class="work-cover-btn" aria-label="查看《项目二》大图与详情">
-              <!-- 【修改此处】替换为你的项目2封面图路径 -->
-              <img
-                src="./assets/images/cover-2.svg"
-                alt="项目二封面：星尘跃迁 HTML5 互动小游戏"
-                data-fallback-label="PROJECT 02 · HTML5 互动游戏"
-              >
-              <span class="work-cover-hint">点击查看大图</span>
-            </button>
-            <div class="work-body">
-              <div class="work-meta-row">
-                <span class="work-category-label">HTML小游戏/互动</span>
-                <!-- 【修改此处】替换为你的项目2年份 -->
-                <span class="work-year">2026</span>
-              </div>
-              <!-- 【修改此处】替换为你的项目2标题 -->
-              <h3 class="work-title">星尘跃迁 · Canvas 极简躲避小游戏</h3>
-              <!-- 【修改此处】替换为你的项目2简短介绍 -->
-              <p class="work-desc">使用纯原生 HTML5 Canvas 与粒子系统开发的轻量化网页小游戏，已内置可试玩示例，支持键盘与触控操作。</p>
-              <!-- 【修改此处】替换为你的项目2详细创作说明（灯箱弹窗展示） -->
-              <p class="work-detail-text" hidden>
-                本作品完全使用原生 JavaScript 与 Canvas 2D 渲染循环构建，无任何第三方游戏引擎依赖。核心包含能量星尘拾取、动态速度曲线、粒子拖尾与屏幕 DPR 高清适配，可作为 games/ 目录下互动子项目的标准模板。
-              </p>
-              <!-- 【修改此处】替换为你的项目2技术标签 -->
-              <ul class="tag-list">
-                <li class="tag">HTML5 Canvas</li>
-                <li class="tag">原生 JS</li>
-                <li class="tag">粒子动效</li>
-              </ul>
-              <div class="work-actions">
-                <button type="button" class="btn btn-secondary btn-sm work-detail-btn">查看大图 / 详情</button>
-                <!-- 【修改此处】指向 ./games/ 下的小游戏入口，例如 ./games/demo1/index.html -->
-                <a class="btn btn-primary btn-sm work-demo-link" href="./games/demo1/index.html" target="_blank" rel="noopener noreferrer">在线试玩 / 演示</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==================== 【示例项目 3】 ==================== -->
-          <article class="work-card" data-category="project">
-            <button type="button" class="work-cover-btn" aria-label="查看《项目三》大图与详情">
-              <!-- 【修改此处】替换为你的项目3封面图路径 -->
-              <img
-                src="./assets/images/cover-3.svg"
-                alt="项目三封面：极简数字工作室站点架构"
-                data-fallback-label="PROJECT 03 · 综合项目"
-              >
-              <span class="work-cover-hint">点击查看大图</span>
-            </button>
-            <div class="work-body">
-              <div class="work-meta-row">
-                <span class="work-category-label">综合项目</span>
-                <!-- 【修改此处】替换为你的项目3年份 -->
-                <span class="work-year">2025</span>
-              </div>
-              <!-- 【修改此处】替换为你的项目3标题 -->
-              <h3 class="work-title">极简个人数字空间 · 静态站点工程</h3>
-              <!-- 【修改此处】替换为你的项目3简短介绍 -->
-              <p class="work-desc">从信息架构、主题色彩系统到零依赖前端实现的完整个人主页方案，支持深浅模式切换与 Cloudflare Pages 托管。</p>
-              <!-- 【修改此处】替换为你的项目3详细创作说明（灯箱弹窗展示） -->
-              <p class="work-detail-text" hidden>
-                为了兼顾极速加载与长期可维护性，整站摒弃重型前端构建工具，采用语义化 HTML5、CSS 自定义属性主题体系与原生 JS 状态管理。所有静态资源均为相对路径，既可本地离线双击预览，也可直接托管部署到自定义域名。
-              </p>
-              <!-- 【修改此处】替换为你的项目3技术标签 -->
-              <ul class="tag-list">
-                <li class="tag">HTML5 / CSS3</li>
-                <li class="tag">响应式布局</li>
-                <li class="tag">Cloudflare Pages</li>
-              </ul>
-              <div class="work-actions">
-                <button type="button" class="btn btn-secondary btn-sm work-detail-btn">查看大图 / 详情</button>
-                <!-- 【修改此处】替换为你的项目3在线演示地址 -->
-                <a class="btn btn-primary btn-sm work-demo-link" href="#">在线试玩 / 演示</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==================== 【示例项目 4】 ==================== -->
-          <article class="work-card" data-category="visual">
-            <button type="button" class="work-cover-btn" aria-label="查看《项目四》大图与详情">
-              <!-- 【修改此处】替换为你的项目4封面图路径 -->
-              <img
-                src="./assets/images/cover-4.svg"
-                alt="项目四封面：光影叙事与动态分镜实验"
-                data-fallback-label="PROJECT 04 · 光影叙事"
-              >
-              <span class="work-cover-hint">点击查看大图</span>
-            </button>
-            <div class="work-body">
-              <div class="work-meta-row">
-                <span class="work-category-label">视觉与美术</span>
-                <!-- 【修改此处】替换为你的项目4年份 -->
-                <span class="work-year">2025</span>
-              </div>
-              <!-- 【修改此处】替换为你的项目4标题 -->
-              <h3 class="work-title">光影叙事 · 动态分镜与互动实验</h3>
-              <!-- 【修改此处】替换为你的项目4简短介绍 -->
-              <p class="work-desc">结合角色剪影、场景气氛图与网页视差动效的概念企划，探索图像叙事与前端交互的融合方式。</p>
-              <!-- 【修改此处】替换为你的项目4详细创作说明（灯箱弹窗展示） -->
-              <p class="work-detail-text" hidden>
-                在保持画面克制与干净构图的前提下，尝试将静态分镜拆解为前景、中景与氛围光层，通过轻量化的交互反馈提升观者的沉浸感。此处可补充你在该项目中负责的具体职责与最终成果数据。
-              </p>
-              <!-- 【修改此处】替换为你的项目4技术标签 -->
-              <ul class="tag-list">
-                <li class="tag">概念美术</li>
-                <li class="tag">分镜叙事</li>
-                <li class="tag">动效实验</li>
-              </ul>
-              <div class="work-actions">
-                <button type="button" class="btn btn-secondary btn-sm work-detail-btn">查看大图 / 详情</button>
-                <!-- 【修改此处】替换为你的项目4在线演示地址 -->
-                <a class="btn btn-primary btn-sm work-demo-link" href="#">在线试玩 / 演示</a>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div class="works-grid" id="works-grid" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         个人履历与技能区
+         个人履历与能力矩阵
          ====================================================================== -->
-    <section class="section" id="resume">
+    <section class="section" id="resume" aria-labelledby="resume-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">Experience &amp; Skills</span>
-            <h2 class="section-title">履历与专业技能</h2>
+            <span class="section-eyebrow">02 / Experience &amp; Capabilities</span>
+            <h2 class="section-title" id="resume-heading">履历与能力矩阵</h2>
+            <p class="section-subtitle">兼顾视觉叙事敏感度与原生工程落地能力，覆盖从概念草图到上线交付的完整流程。</p>
           </div>
         </div>
 
         <div class="resume-grid">
-          <!-- 左侧：时间轴（教育背景 / 项目经历） -->
-          <div>
-            <h3 class="column-heading">教育背景与项目经历</h3>
-            <ol class="timeline">
-              <!-- 【修改此处】时间轴条目 1：替换为你的最近一段工作或核心项目经历 -->
-              <li class="timeline-item">
-                <span class="timeline-period">2025.06 — 至今</span>
-                <h4 class="timeline-title">独立交互设计与创意前端实践</h4>
-                <p class="timeline-org">个人工作室 · panmingxi.cn</p>
-                <p class="timeline-detail">主导多个网页小游戏、数字视觉展示页与静态网站从构思、视觉定稿到原生前端落地的全流程制作。</p>
-              </li>
-
-              <!-- 【修改此处】时间轴条目 2：替换为你的实习、工作或校园项目经历 -->
-              <li class="timeline-item">
-                <span class="timeline-period">2024.03 — 2025.05</span>
-                <h4 class="timeline-title">数字媒体 / 视觉交互项目核心成员</h4>
-                <p class="timeline-org">示例机构或工作室名称</p>
-                <p class="timeline-detail">负责界面视觉规范制定、核心互动原型开发及跨端响应式适配优化，提升页面加载与交互流畅度。</p>
-              </li>
-
-              <!-- 【修改此处】时间轴条目 3：替换为你的教育背景（学校、专业与学历） -->
-              <li class="timeline-item">
-                <span class="timeline-period">2021.09 — 2025.06</span>
-                <h4 class="timeline-title">数字媒体技术 / 设计相关专业 · 本科</h4>
-                <p class="timeline-org">示例大学名称</p>
-                <p class="timeline-detail">系统学习平面构成、交互设计、计算机图形学基础与 Web 前端开发，多次参与跨学科创意作品开发。</p>
-              </li>
-            </ol>
+          <!-- 左侧：教育与项目经历时间轴 -->
+          <div class="resume-column">
+            <h3 class="column-heading">经历与背景</h3>
+            <ol class="timeline" id="timeline-list"></ol>
           </div>
 
-          <!-- 右侧：分组展示的专业技能与工具标签 -->
-          <div>
-            <h3 class="column-heading">技能矩阵与常用工具</h3>
-            <div class="skills-groups">
-              <!-- 【修改此处】技能分组 1：按你的实际强项增删标签 -->
-              <div class="skill-group">
-                <h4 class="skill-group-title">视觉设计与数字美术</h4>
-                <ul class="skill-pills">
-                  <li class="skill-pill">界面与版式设计</li>
-                  <li class="skill-pill">Figma</li>
-                  <li class="skill-pill">Photoshop</li>
-                  <li class="skill-pill">Illustrator</li>
-                  <li class="skill-pill">色彩与构图</li>
-                  <li class="skill-pill">分镜与概念表达</li>
-                </ul>
-              </div>
+          <!-- 右侧：核心能力 + 常用工具与技术栈 -->
+          <div class="resume-column">
+            <h3 class="column-heading">核心能力</h3>
+            <div class="capabilities-list" id="core-capabilities"></div>
 
-              <!-- 【修改此处】技能分组 2：按你的实际技术栈增删标签 -->
-              <div class="skill-group">
-                <h4 class="skill-group-title">前端与互动开发</h4>
-                <ul class="skill-pills">
-                  <li class="skill-pill">HTML5</li>
-                  <li class="skill-pill">CSS3 / 响应式布局</li>
-                  <li class="skill-pill">原生 JavaScript</li>
-                  <li class="skill-pill">Canvas 2D 动画</li>
-                  <li class="skill-pill">SVG 矢量绘制</li>
-                </ul>
-              </div>
-
-              <!-- 【修改此处】技能分组 3：按你的工程与工具链增删标签 -->
-              <div class="skill-group">
-                <h4 class="skill-group-title">工程化与创作流</h4>
-                <ul class="skill-pills">
-                  <li class="skill-pill">Git / GitHub</li>
-                  <li class="skill-pill">Cloudflare Pages</li>
-                  <li class="skill-pill">静态站点性能优化</li>
-                  <li class="skill-pill">AI 辅助设计与工作流</li>
-                </ul>
-              </div>
-            </div>
+            <h3 class="column-heading column-heading-spaced">常用工具与技术栈</h3>
+            <div class="toolkit-groups" id="toolkit-groups"></div>
           </div>
         </div>
       </div>
@@ -414,86 +239,109 @@
     <div class="container">
       <div class="contact-card">
         <div class="contact-copy">
-          <h2>保持联系</h2>
-          <!-- 【修改此处】替换为你的联系邀约文案 -->
-          <p>如果你对我的作品感兴趣，或有创意合作、全职/实习机会与项目交流需求，欢迎随时联系我。</p>
+          <span class="section-eyebrow">03 / Get in Touch</span>
+          <h2 id="contact-heading">保持联系</h2>
+          <p id="contact-desc">欢迎交互设计、创意前端相关的工作机会，或数字艺术与网页互动项目的跨界交流。</p>
         </div>
 
-        <div class="contact-actions">
-          <!-- 【修改此处】把 data-email-user 改为你邮箱 @ 前面的部分，把 data-email-domain 改为 @ 后面的域名（采用分段拼接，避免纯文本邮箱被爬虫直接抓取） -->
-          <button
-            type="button"
-            class="btn btn-primary"
-            id="copy-email-btn"
-            data-email-user="contact"
-            data-email-domain="panmingxi.cn"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>一键复制邮箱</span>
-          </button>
+        <div class="contact-panel">
+          <div class="email-box" aria-label="联系邮箱">
+            <span class="email-address" id="email-display" aria-label="电子邮箱地址"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="copy-email-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>一键复制</span>
+            </button>
+          </div>
 
-          <a
-            class="btn btn-secondary"
-            href="https://github.com/mingleomessi-rgb"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
-            </svg>
-            <span>GitHub 主页</span>
-          </a>
+          <div class="social-links" id="social-links" aria-label="社交与作品平台"></div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 潘鸣曦 · panmingxi.cn</span>
-        <span>Built with Pure HTML5 / CSS3 / Vanilla JS</span>
+        <span id="footer-copyright">© 2026 潘鸣曦 · panmingxi.cn</span>
+        <span>Handcrafted with Pure HTML5 / CSS3 / Vanilla JS</span>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       高清灯箱弹窗（Lightbox）
+       Case Study 详情弹窗（Modal）
        ======================================================================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
-    <div class="lightbox-dialog">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">
+  <div class="modal" id="case-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭详情弹窗">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
 
-      <div class="lightbox-media">
-        <img id="lightbox-img" src="" alt="">
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="">
       </div>
 
-      <div class="lightbox-content">
-        <div class="lightbox-meta">
-          <span class="lightbox-category" id="lightbox-category"></span>
-          <span aria-hidden="true">·</span>
-          <span id="lightbox-year"></span>
-        </div>
-        <h3 class="lightbox-title" id="lightbox-title"></h3>
-        <p class="lightbox-desc" id="lightbox-desc"></p>
-        <ul class="tag-list" id="lightbox-tags"></ul>
-
-        <div class="lightbox-footer">
-          <div class="lightbox-nav">
-            <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev">上一个</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next">下一个</button>
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-meta">
+            <span class="modal-index" id="modal-index">01</span>
+            <span aria-hidden="true">·</span>
+            <span class="modal-category" id="modal-category"></span>
+            <span aria-hidden="true">·</span>
+            <span class="modal-year" id="modal-year"></span>
           </div>
-          <a class="btn btn-primary btn-sm" id="lightbox-demo-btn" href="#">在线试玩 / 演示</a>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <ul class="tag-list" id="modal-tags"></ul>
+        </div>
+
+        <div class="case-study-grid">
+          <section class="case-block">
+            <h4 class="case-block-title">项目概述</h4>
+            <p class="case-block-text" id="modal-overview"></p>
+          </section>
+
+          <section class="case-block">
+            <h4 class="case-block-title">核心思路与职责</h4>
+            <p class="case-block-text" id="modal-approach"></p>
+          </section>
+
+          <section class="case-block case-block-full">
+            <h4 class="case-block-title">技术与视觉亮点</h4>
+            <ul class="case-highlights" id="modal-highlights"></ul>
+          </section>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-nav">
+            <button type="button" class="btn btn-secondary btn-sm" id="modal-prev" aria-label="上一个作品">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"></path>
+              </svg>
+              <span>上一个</span>
+            </button>
+            <span class="modal-counter" id="modal-counter">01 / 04</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="modal-next" aria-label="下一个作品">
+              <span>下一个</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <a class="btn btn-primary btn-sm" id="modal-demo-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span id="modal-demo-label">在线试玩 / 演示</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10"></path>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 轻量消息提示（Toast） -->
+  <!-- 底部轻量 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
